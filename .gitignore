@@ -1,0 +1,44 @@
+# Local secrets and environment settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+token.json
+client_secret*.json
+**/*service-account*.json
+**/*credentials*.json
+
+# Python environments and caches
+venv/
+airflow_venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Airflow local metadata, config, logs and generated auth credentials
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/airflow.db-*
+airflow/logs/
+airflow/simple_auth_manager_passwords.json.generated
+airflow/*.pid
+
+# Kafka distribution, data and logs are installed locally and not source files
+kafka/
+kafka-data/
+kafka_*.tgz
+*.log
+
+# Order/customer data and generated reports contain private business data
+orders.jsonl
+reports/
+
+# Local IDE, backup and OS files
+.vscode/
+.integration_backups/
+.DS_Store
+Thumbs.db

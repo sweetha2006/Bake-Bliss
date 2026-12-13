@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% from 'partials/macros.html' import product_card, stars %}
+{% block title %}Bake &amp; Bliss | Freshly Baked Happiness, Just for You{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow eyebrow--light">Premium Cake Bakery</p>
+      <h1 class="hero__title">Freshly Baked Happiness, Just for You <i class="fa-regular fa-heart hero__heart"></i></h1>
+      <p class="hero__script">Made with love, baked with passion.</p>
+      <p class="hero__text">Handcrafted cakes, cookies, and treats made with the finest ingredients for your special moments. A little sweetness makes every moment special.</p>
+      <div class="hero__buttons">
+        <a class="btn btn--light btn--lg" href="{{ url_for('cakes') }}"><i class="fa-solid fa-cart-shopping"></i> Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn btn--ghost btn--lg" href="{{ url_for('cakes', category='custom') }}"><i class="fa-solid fa-cake-candles"></i> Explore Cakes</a>
+      </div>
+      <ul class="hero__perks">
+        <li><i class="fa-solid fa-leaf"></i><span>Fresh<br>Ingredients</span></li>
+        <li><i class="fa-solid fa-truck-fast"></i><span>Same-Day<br>Delivery</span></li>
+        <li><i class="fa-solid fa-cake-candles"></i><span>Custom<br>Designs</span></li>
+        <li><i class="fa-solid fa-gift"></i><span>Perfect<br>for Gifting</span></li>
+      </ul>
+    </div>
+    <div class="hero__media">
+      <img src="{{ url_for('static', filename='images/hero-cake.jpg') }}" alt="Chocolate drip cake topped with fresh strawberries, raspberries and blueberries" width="796" height="642">
+    </div>
+  </div>
+  <!-- Wavy divider into the cream section -->
+  <svg class="hero__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C240 0 480 0 720 40 C960 80 1200 90 1440 30 L1440 90 L0 90Z" fill="#FFF8F0"/></svg>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section section--cream" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <h2>Explore Our Delights</h2>
+      <div class="divider"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <div class="cat-grid">
+      {# Order matches the design: Birthday, Anniversary, Wedding, Custom, Cupcakes, Gift Hampers #}
+      {% for key in ['birthday','anniversary','wedding','custom','cupcakes','hampers'] %}
+        {% for c in categories if c.key == key %}
+        <a class="cat-tile" href="{{ url_for('cakes', category=c.key) }}">
+          <i class="fa-solid {{ c.icon }}"></i>
+          <span>{{ c.label }}</span>
+        </a>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <p class="cat-more">Also browse:
+      <a href="{{ url_for('cakes', category='chocolate') }}">Chocolate Cakes</a> &middot;
+      <a href="{{ url_for('cakes', category='fruit') }}">Fruit Cakes</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="section" id="best-sellers">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Loved by Everyone</p>
+      <h2>Our Best Sellers</h2>
+      <div class="divider"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <div class="grid grid--products">
+      {% for p in products %}{{ product_card(p) }}{% endfor %}
+    </div>
+    <div class="center mt-lg"><a class="btn btn--primary" href="{{ url_for('cakes') }}">View All Cakes</a></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section section--beige" id="about">
+  <div class="container split">
+    <div class="split__media">
+      <img src="{{ url_for('static', filename='images/cakes/red-velvet.svg') }}" alt="Handmade red velvet cake" loading="lazy">
+      <div class="badge-circle"><strong>10+</strong><span>Years of<br>Baking</span></div>
+    </div>
+    <div class="split__text">
+      <p class="eyebrow">About Bake &amp; Bliss</p>
+      <h2>A Little Sweetness Makes Every Moment Special</h2>
+      <p>At Bake &amp; Bliss, every cake begins before sunrise. Our bakers hand-fold, hand-layer and hand-decorate each creation using farm-fresh eggs, real butter, Belgian chocolate and seasonal fruit &mdash; never premixes, never shortcuts.</p>
+      <ul class="check-list">
+        <li><i class="fa-solid fa-circle-check"></i> Baked fresh daily, never frozen</li>
+        <li><i class="fa-solid fa-circle-check"></i> Quality ingredients, no artificial flavours</li>
+        <li><i class="fa-solid fa-circle-check"></i> Handmade with love by our artisan bakers</li>
+      </ul>
+      <a class="btn btn--primary" href="{{ url_for('about') }}">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFERS ============ -->
+<section class="section" id="offers">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Limited Time</p>
+      <h2>Special Offers</h2>
+      <div class="divider"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <div class="grid grid--3">
+      {% for o in offers %}
+      <article class="offer-card offer-card--{{ loop.index }}">
+        <span class="offer-card__badge">{{ o.badge }}</span>
+        <h3>{{ o.title }}</h3>
+        <p>{{ o.text }}</p>
+        <div class="offer-card__code">Use code <button type="button" class="copy-code" data-copy="{{ o.code }}" title="Click to copy">{{ o.code }} <i class="fa-regular fa-copy"></i></button></div>
+        <a class="btn btn--light btn--sm" href="{{ url_for('cakes') }}">Grab This Deal</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="section section--beige" id="why-us">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">The Bliss Promise</p>
+      <h2>Why Choose Us</h2>
+      <div class="divider"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <div class="grid grid--4">
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-wheat-awn"></i></span><h3>Freshly Baked Daily</h3><p>Every cake is baked the same morning it is delivered.</p></div>
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-gem"></i></span><h3>Premium Ingredients</h3><p>Belgian chocolate, real butter and farm-fresh fruit.</p></div>
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-palette"></i></span><h3>Custom Cake Designs</h3><p>Tell us your idea and our artists will bring it to life.</p></div>
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-truck-fast"></i></span><h3>On-Time Delivery</h3><p>Careful, temperature-safe delivery right to your door.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Sweet Words</p>
+      <h2>What Our Customers Say</h2>
+      <div class="divider"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <div class="grid grid--3">
+      {% for r in reviews %}
+      <blockquote class="review">
+        <i class="fa-solid fa-quote-left review__quote"></i>
+        <p>{{ r.text }}</p>
+        <footer>
+          <span class="avatar">{{ r.name[0] }}</span>
+          <div><strong>{{ r.name }}</strong>{{ stars(r.rating) }}</div>
+        </footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+    <p class="note center">Sample reviews shown for demonstration purposes.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section--beige" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <p class="eyebrow">Say Hello</p>
+      <h2>Contact Us</h2>
+      <p>Planning a celebration or a custom design? Send us a note and we will reply within a few hours.</p>
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-phone"></i> <a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:hello@bakeandbliss.example">hello@bakeandbliss.example</a></li>
+        <li><i class="fa-solid fa-location-dot"></i> 12, Sample Street, Erode, Tamil Nadu 638001</li>
+      </ul>
+      <div class="social social--dark">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    {% include 'partials/contact_form.html' %}
+  </div>
+</section>
+{% endblock %}

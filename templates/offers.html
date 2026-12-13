@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Offers | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Seasonal Treats</p>
+    <h1>Special Offers</h1>
+    <p>Combos and festive deals, baked just for you.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid grid--3">
+    {% for o in offers %}
+    <article class="offer-card offer-card--{{ loop.index }}">
+      <span class="offer-card__badge">{{ o.badge }}</span>
+      <h3>{{ o.title }}</h3>
+      <p>{{ o.text }}</p>
+      <div class="offer-card__code">Use code <button type="button" class="copy-code" data-copy="{{ o.code }}" title="Click to copy">{{ o.code }} <i class="fa-regular fa-copy"></i></button></div>
+      <a class="btn btn--light btn--sm" href="{{ url_for('cakes') }}">Grab This Deal</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="page-banner page-banner--slim">
+  <div class="container"><h1>Checkout</h1></div>
+</section>
+
+<section class="section">
+  <div class="container checkout-layout">
+    <!--
+      checkout.js sends this form as JSON to the existing Flask order endpoint.
+    -->
+    <form id="checkoutForm" class="form-card" data-action="{{ url_for('api_create_order') }}" novalidate>
+      <h2>Delivery Details</h2>
+      <div class="field-row">
+        <div class="field"><label for="co-name">Full Name *</label><input id="co-name" name="name" type="text" required minlength="2" autocomplete="name"><small class="error"></small></div>
+        <div class="field"><label for="co-phone">Phone Number *</label><input id="co-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required autocomplete="tel"><small class="error"></small></div>
+      </div>
+      <div class="field"><label for="co-email">Email *</label><input id="co-email" name="email" type="email" required autocomplete="email"><small class="error"></small></div>
+      <div class="field"><label for="co-address">Delivery Address *</label><textarea id="co-address" name="address" rows="3" required minlength="10" placeholder="House no, street, area, city, PIN"></textarea><small class="error"></small></div>
+
+      <h2>Your Cake</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="co-cake">Cake Selection</label>
+          <select id="co-cake" name="cake">
+            <option value="">Use items from my cart</option>
+            {% for p in all_products %}<option value="{{ p.id }}">{{ p.name }} - &#8377;{{ p.price }}</option>{% endfor %}
+          </select>
+          <small class="hint">Pick a cake here to order a single item, or leave as is to use your cart.</small>
+          <small class="error"></small>
+        </div>
+        <div class="field"><label for="co-qty">Quantity</label><input id="co-qty" name="quantity" type="number" min="1" max="10" value="1" disabled><small class="error"></small></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="co-date">Delivery Date *</label><input id="co-date" name="delivery_date" type="date" required><small class="error"></small></div>
+        <div class="field">
+          <label for="co-time">Delivery Time *</label>
+          <select id="co-time" name="delivery_time" required>
+            <option value="">Select a slot</option>
+            <option>09:00 AM - 12:00 PM</option><option>12:00 PM - 03:00 PM</option>
+            <option>03:00 PM - 06:00 PM</option><option>06:00 PM - 09:00 PM</option>
+          </select><small class="error"></small>
+        </div>
+      </div>
+      <div class="field"><label for="co-notes">Special Instructions</label><textarea id="co-notes" name="instructions" rows="3" maxlength="300" placeholder="Message on cake, eggless, allergies, landmark..."></textarea></div>
+
+      <h2>Payment Method</h2>
+      <div class="pay-options" role="radiogroup" aria-label="Payment method">
+        <label class="pay-option"><input type="radio" name="payment" value="cod" checked><span><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span></label>
+        <label class="pay-option"><input type="radio" name="payment" value="upi"><span><i class="fa-solid fa-mobile-screen"></i> UPI</span></label>
+        <label class="pay-option"><input type="radio" name="payment" value="card"><span><i class="fa-regular fa-credit-card"></i> Card</span></label>
+      </div>
+      <!-- Placeholder payment UI only. No real payments are processed. -->
+      <div class="pay-panel" id="payPanel" hidden>
+        <p class="note"><i class="fa-solid fa-circle-info"></i> Demo only: payment gateway will be connected later. Nothing is charged.</p>
+        <div class="field" data-pay="upi" hidden><label for="co-upi">UPI ID</label><input id="co-upi" type="text" placeholder="name@bank" disabled></div>
+        <div class="field-row" data-pay="card" hidden>
+          <div class="field"><label for="co-card">Card Number</label><input id="co-card" type="text" placeholder="XXXX XXXX XXXX XXXX" disabled></div>
+          <div class="field"><label for="co-exp">Expiry</label><input id="co-exp" type="text" placeholder="MM/YY" disabled></div>
+        </div>
+      </div>
+
+      <button class="btn btn--primary btn--lg btn--block" type="submit" id="placeOrder"><i class="fa-solid fa-lock"></i> Place Order</button>
+      <p class="form-status" role="status"></p>
+    </form>
+
+    <aside class="summary">
+      <h2>Order Summary</h2>
+      <ul class="mini-items" id="checkoutItems"></ul>
+      <dl>
+        <div><dt>Subtotal</dt><dd data-cart-subtotal>&#8377;0</dd></div>
+        <div><dt>Delivery</dt><dd data-cart-delivery>&#8377;0</dd></div>
+        <div class="summary__total"><dt>Grand Total</dt><dd data-cart-total>&#8377;0</dd></div>
+      </dl>
+      <p class="summary__note" data-cart-note></p>
+    </aside>
+  </div>
+
+  <!-- Success view (shown by checkout.js) with a simple order status tracker -->
+  <div class="container success" id="orderSuccess" hidden>
+    <div class="success__icon"><i class="fa-solid fa-check"></i></div>
+    <h2>Thank you! Your order is placed.</h2>
+    <p>Order ID: <strong id="orderId">-</strong></p>
+    <ol class="tracker" aria-label="Order status">
+      <li class="done"><i class="fa-solid fa-receipt"></i><span>Received</span></li>
+      <li><i class="fa-solid fa-cake-candles"></i><span>Baking</span></li>
+      <li><i class="fa-solid fa-truck-fast"></i><span>Out for Delivery</span></li>
+      <li><i class="fa-solid fa-house"></i><span>Delivered</span></li>
+    </ol>
+    <a class="btn btn--primary" href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+{% endblock %}

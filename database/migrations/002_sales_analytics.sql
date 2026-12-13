@@ -1,0 +1,36 @@
+-- Reporting snapshots refreshed atomically by the scheduled Airflow DAG.
+CREATE TABLE IF NOT EXISTS analytics_overview (
+    snapshot_id TINYINT NOT NULL PRIMARY KEY,
+    total_orders BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    total_sales DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+    total_quantity BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    refreshed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS analytics_daily_sales (
+    sales_date DATE NOT NULL PRIMARY KEY,
+    order_count BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    revenue DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+    total_quantity BIGINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS analytics_best_selling_cakes (
+    cake_id INT NOT NULL PRIMARY KEY,
+    cake_name VARCHAR(100) NOT NULL,
+    quantity_sold BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    revenue DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+    rank_position INT UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS analytics_payment_status (
+    status VARCHAR(30) NOT NULL PRIMARY KEY,
+    order_count BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    revenue DECIMAL(14,2) NOT NULL DEFAULT 0.00
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS analytics_order_status (
+    status VARCHAR(30) NOT NULL PRIMARY KEY,
+    order_count BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    revenue DECIMAL(14,2) NOT NULL DEFAULT 0.00
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bake &amp; Bliss | Premium Cake Studio{% endblock %}</title>
+  <meta name="description" content="{% block description %}Bake & Bliss - handcrafted cakes baked fresh daily. Every Slice, A Little Happiness.{% endblock %}">
+
+  <!-- Fonts + icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Site styles (responsive.css must load last) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  {% include 'partials/navbar.html' %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'partials/footer.html' %}
+
+  <!-- Toast container used by main.js -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!--
+    Config handed to JavaScript. Flask fills this in, so JS never hardcodes URLs.
+    When products move to MySQL, nothing here needs to change.
+  -->
+  <script>
+    window.BB = {
+      products: {{ all_products|tojson }},
+      delivery: {{ delivery_rules|tojson }},
+      urls: {
+        detail:   "{{ url_for('cake_details', slug='__SLUG__') }}",
+        image:    "{{ url_for('static', filename='images/cakes/__IMAGE__') }}",
+        cart:     "{{ url_for('cart') }}",
+        checkout: "{{ url_for('checkout') }}",
+        cakes:    "{{ url_for('cakes') }}",
+        home:     "{{ url_for('index') }}",
+        apiOrders:   "{{ url_for('api_create_order') }}",
+        apiContact:  "{{ url_for('api_contact') }}",
+        apiLogin:    "{{ url_for('api_login') }}",
+        apiRegister: "{{ url_for('api_register') }}",
+        apiOrderStatus: "{{ url_for('api_order_status', order_id='__ID__') }}"
+      }
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

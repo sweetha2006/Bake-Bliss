@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}About Us | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">Our Story</p>
+    <h1>About Bake &amp; Bliss</h1>
+    <p>Every Slice, A Little Happiness.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="split__media"><img src="{{ url_for('static', filename='images/cakes/chocolate-truffle.jpg') }}" alt="Chocolate truffle cake" loading="lazy"></div>
+    <div class="split__text">
+      <p class="eyebrow">Baked with Love</p>
+      <h2>A small kitchen with a big heart</h2>
+      <p>Bake &amp; Bliss began in a home kitchen with one belief: a cake should taste as good as it looks. Today our studio still follows the same rule &mdash; small batches, honest ingredients and decorations made by hand.</p>
+      <p>From birthdays and anniversaries to weddings and surprise celebrations, we bake the centrepiece of your happiest moments.</p>
+      <a class="btn btn--primary" href="{{ url_for('cakes') }}">Explore Our Cakes</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--beige">
+  <div class="container">
+    <div class="section-head"><h2>What We Stand For</h2><div class="divider"><i class="fa-solid fa-heart"></i></div></div>
+    <div class="grid grid--4">
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-wheat-awn"></i></span><h3>Freshness</h3><p>Baked the same day, every day.</p></div>
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-gem"></i></span><h3>Quality</h3><p>Premium butter, cocoa, cream and fruit.</p></div>
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-hands"></i></span><h3>Handmade</h3><p>No premixes. Every layer is made by hand.</p></div>
+      <div class="feature"><span class="feature__icon"><i class="fa-solid fa-heart"></i></span><h3>Passion</h3><p>We care about your moment as much as you do.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stats">
+    <div><strong data-count="10">0</strong><span>Years of Baking</span></div>
+    <div><strong data-count="5000">0</strong><span>Happy Customers</span></div>
+    <div><strong data-count="40">0</strong><span>Cake Flavours</span></div>
+    <div><strong data-count="100">0</strong><span>% Handmade</span></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% block title %}Admin Analytics | Bake &amp; Bliss{% endblock %}
+{% block description %}Sales and order analytics for Bake &amp; Bliss administrators.{% endblock %}
+
+{% block extra_css %}
+<style>
+  .admin-shell { display:grid; grid-template-columns:245px minmax(0,1fr); gap:1.25rem; align-items:start; }
+  .admin-sidebar { position:sticky; top:1rem; padding:1.35rem; border-radius:20px; background:#702B3B; color:#FFF8F0; box-shadow:0 14px 36px rgba(53,37,42,.16); }
+  .admin-brand { padding:.25rem .35rem 1.2rem; border-bottom:1px solid rgba(255,248,240,.2); }
+  .admin-brand small { display:block; color:#D9A0A7; letter-spacing:.16em; text-transform:uppercase; font-size:.68rem; }
+  .admin-brand strong { display:block; margin-top:.35rem; font:600 1.45rem var(--font-head,Georgia,serif); }
+  .admin-side-nav { display:grid; gap:.35rem; margin:1.2rem 0; }
+  .admin-side-nav a { display:block; padding:.72rem .85rem; border-radius:10px; color:#FFF8F0; font-size:.9rem; transition:background .2s; }
+  .admin-side-nav a:hover,.admin-side-nav a:focus-visible { background:rgba(217,160,167,.2); }
+  .admin-logout { width:100%; }
+  .admin-content { min-width:0; }
+  .admin-heading { display:flex; justify-content:space-between; align-items:end; gap:1rem; margin:0 0 1.25rem; }
+  .admin-heading h1 { margin:0; font-size:clamp(1.9rem,4vw,2.6rem); }
+  .admin-heading p { margin:.4rem 0 0; color:#7d6a6e; }
+  .admin-refreshed { color:#7d6a6e; font-size:.8rem; white-space:nowrap; }
+  .admin-alert { margin:0 0 1.1rem; padding:1rem 1.1rem; border:1px solid #D9A0A7; border-radius:12px; background:#FFF8F0; color:#702B3B; }
+  .admin-alert--error { border-color:#c0392b; color:#8e2922; background:#fff4f1; }
+  .admin-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.9rem; margin-bottom:1rem; }
+  .admin-card,.admin-panel { border:1px solid rgba(112,43,59,.12); border-radius:16px; background:#fff; box-shadow:0 8px 26px rgba(53,37,42,.06); }
+  .admin-card { padding:1rem 1.1rem; min-width:0; }
+  .admin-card__label { color:#7d6a6e; font-size:.8rem; }
+  .admin-card__value { display:block; margin-top:.4rem; color:#702B3B; font:600 clamp(1.25rem,2vw,1.75rem) var(--font-head,Georgia,serif); overflow-wrap:anywhere; }
+  .admin-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .admin-panel { min-width:0; padding:1.1rem; }
+  .admin-panel--wide { grid-column:1 / -1; }
+  .admin-panel h2 { margin:0 0 .85rem; color:#35252A; font:600 1.15rem var(--font-head,Georgia,serif); }
+  .admin-panel__note { margin:-.45rem 0 .8rem; color:#7d6a6e; font-size:.78rem; }
+  .admin-chart { width:100%; height:auto; display:block; overflow:visible; }
+  .admin-chart-grid { stroke:#F4E9DD; stroke-width:1; }
+  .admin-chart-area { fill:rgba(217,160,167,.22); }
+  .admin-chart-line { fill:none; stroke:#702B3B; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .admin-chart-point { fill:#D9A0A7; stroke:#702B3B; stroke-width:2; }
+  .admin-chart-labels { display:flex; justify-content:space-between; gap:.5rem; color:#7d6a6e; font-size:.72rem; }
+  .admin-table-wrap { overflow-x:auto; }
+  .admin-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+  .admin-table th,.admin-table td { padding:.62rem .48rem; border-bottom:1px solid #F4E9DD; text-align:left; white-space:nowrap; }
+  .admin-table th { color:#7d6a6e; font-weight:500; }
+  .admin-table td:last-child,.admin-table th:last-child { text-align:right; }
+  .admin-rank { display:inline-grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:50%; background:#F4E9DD; color:#702B3B; font-size:.75rem; }
+  .admin-empty { margin:0; padding:1rem; border-radius:12px; background:#FFF8F0; color:#7d6a6e; }
+  @media (max-width:1050px) { .admin-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:780px) {
+    .admin-shell { grid-template-columns:1fr; }
+    .admin-sidebar { position:static; padding:1rem; }
+    .admin-brand { padding-bottom:.7rem; }
+    .admin-side-nav { display:flex; overflow-x:auto; margin:.7rem 0; padding-bottom:.25rem; }
+    .admin-side-nav a { white-space:nowrap; }
+    .admin-logout { width:auto; }
+    .admin-heading { align-items:start; flex-direction:column; }
+    .admin-panels { grid-template-columns:1fr; }
+    .admin-panel--wide { grid-column:auto; }
+  }
+  @media (max-width:420px) { .admin-metrics { grid-template-columns:1fr 1fr; gap:.55rem; } .admin-card { padding:.8rem; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container admin-shell">
+    <aside class="admin-sidebar" aria-label="Admin dashboard navigation">
+      <div class="admin-brand"><small>Bake &amp; Bliss</small><strong>Admin Studio</strong></div>
+      <nav class="admin-side-nav">
+        <a href="#overview">Overview</a>
+        <a href="#sales">Sales analytics</a>
+        <a href="#products">Best sellers</a>
+        <a href="#orders">Order statuses</a>
+        <a href="#payments">Payments</a>
+      </nav>
+      <form action="{{ url_for('logout') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn--light btn--sm admin-logout" type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</button>
+      </form>
+    </aside>
+
+    <main class="admin-content" id="overview">
+      <header class="admin-heading">
+        <div><h1>Dashboard overview</h1><p>Sales performance from the MySQL analytics snapshot.</p></div>
+        {% if analytics_available and summary.refreshed_at %}<span class="admin-refreshed">Last refreshed {{ summary.refreshed_at }}</span>{% endif %}
+      </header>
+
+      {% if analytics_error %}<p class="admin-alert admin-alert--error" role="alert">{{ analytics_error }}</p>{% endif %}
+      {% if analytics_available and summary.total_orders == 0 %}<p class="admin-alert" role="status">No sales data available yet.</p>{% endif %}
+      {% if not analytics_available and not analytics_error %}<p class="admin-alert" role="status">No sales data available yet. Run the Airflow analytics DAG to create the first snapshot.</p>{% endif %}
+
+      <section class="admin-metrics" aria-label="Business summary">
+        <article class="admin-card"><span class="admin-card__label">Total Orders</span><strong class="admin-card__value">{{ summary.total_orders if summary else '--' }}</strong></article>
+        <article class="admin-card"><span class="admin-card__label">Total Sales Revenue</span><strong class="admin-card__value">{% if summary %}&#8377;{{ summary.total_sales }}{% else %}--{% endif %}</strong></article>
+        <article class="admin-card"><span class="admin-card__label">Total Quantity Sold</span><strong class="admin-card__value">{{ summary.total_quantity if summary else '--' }}</strong></article>
+        <article class="admin-card"><span class="admin-card__label">Total Customers</span><strong class="admin-card__value">{{ total_customers if analytics_available else '--' }}</strong></article>
+      </section>
+
+      <div class="admin-panels">
+        <section class="admin-panel admin-panel--wide" id="sales">
+          <h2>Sales trend</h2><p class="admin-panel__note">Daily revenue and order counts from the latest 30 reporting dates.</p>
+          {% if daily_sales %}
+          <svg class="admin-chart" viewBox="0 0 900 230" role="img" aria-label="Daily sales revenue trend">
+            <line class="admin-chart-grid" x1="48" y1="48" x2="852" y2="48"></line>
+            <line class="admin-chart-grid" x1="48" y1="120" x2="852" y2="120"></line>
+            <line class="admin-chart-grid" x1="48" y1="192" x2="852" y2="192"></line>
+            <polygon class="admin-chart-area" points="48,192 {{ chart_points }} 852,192"></polygon>
+            <polyline class="admin-chart-line" points="{{ chart_points }}"></polyline>
+            {% for row in daily_sales %}<circle class="admin-chart-point" cx="{{ row.chart_x }}" cy="{{ row.chart_y }}" r="4"><title>{{ row.sales_date }}: &#8377;{{ row.revenue }}</title></circle>{% endfor %}
+          </svg>
+          <div class="admin-chart-labels"><span>{{ daily_sales[0].sales_date }}</span><span>{{ daily_sales[-1].sales_date }}</span></div>
+          <div class="admin-table-wrap" style="margin-top:1rem"><table class="admin-table"><thead><tr><th>Date</th><th>Order Count</th><th>Daily Revenue</th><th>Quantity</th></tr></thead><tbody>
+            {% for row in daily_sales %}<tr><td>{{ row.sales_date }}</td><td>{{ row.order_count }}</td><td>&#8377;{{ row.revenue }}</td><td>{{ row.total_quantity }}</td></tr>{% endfor %}
+          </tbody></table></div>
+          {% else %}<p class="admin-empty">No sales data available yet.</p>{% endif %}
+        </section>
+
+        <section class="admin-panel" id="products">
+          <h2>Best-selling cakes</h2>
+          {% if best_sellers %}<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Rank</th><th>Cake</th><th>Qty Sold</th><th>Revenue</th></tr></thead><tbody>
+            {% for row in best_sellers %}<tr><td><span class="admin-rank">{{ row.rank_position }}</span></td><td>{{ row.cake_name }}</td><td>{{ row.quantity_sold }}</td><td>&#8377;{{ row.revenue }}</td></tr>{% endfor %}
+          </tbody></table></div>{% else %}<p class="admin-empty">No cake sales available yet.</p>{% endif %}
+        </section>
+
+        <section class="admin-panel" id="orders">
+          <h2>Order status</h2>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Status</th><th>Orders</th><th>Revenue</th></tr></thead><tbody>
+            {% for row in order_statuses %}<tr><td>{{ row.status }}</td><td>{{ row.order_count }}</td><td>&#8377;{{ row.revenue }}</td></tr>{% endfor %}
+          </tbody></table></div>
+        </section>
+
+        <section class="admin-panel" id="payments">
+          <h2>Payment methods</h2>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Method</th><th>Orders</th><th>Revenue</th></tr></thead><tbody>
+            {% for row in payment_methods %}<tr><td>{{ row.method }}</td><td>{{ row.order_count }}</td><td>&#8377;{{ row.revenue }}</td></tr>{% endfor %}
+          </tbody></table></div>
+        </section>
+
+        <section class="admin-panel">
+          <h2>Payment status</h2>
+          {% if payment_statuses %}<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Status</th><th>Orders</th><th>Revenue</th></tr></thead><tbody>
+            {% for row in payment_statuses %}<tr><td>{{ row.status }}</td><td>{{ row.order_count }}</td><td>&#8377;{{ row.revenue }}</td></tr>{% endfor %}
+          </tbody></table></div>{% else %}<p class="admin-empty">No payment data available yet.</p>{% endif %}
+        </section>
+      </div>
+    </main>
+  </div>
+</section>
+{% endblock %}

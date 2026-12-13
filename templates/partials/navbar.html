@@ -1,0 +1,63 @@
+{# Top announcement strip + sticky navigation. `request.endpoint` highlights the active page. #}
+<div class="topbar">
+  <div class="container topbar__inner">
+    <ul class="topbar__left">
+      <li><i class="fa-solid fa-cake-candles"></i> Fresh Cakes</li>
+      <li>Custom Cakes</li>
+      <li>Same-Day Delivery</li>
+    </ul>
+    <ul class="topbar__right">
+      <li><i class="fa-solid fa-location-dot"></i> Erode, Tamil Nadu</li>
+      <li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <nav class="container nav" aria-label="Main navigation">
+    <a class="logo" href="{{ url_for('index') }}" aria-label="Bake &amp; Bliss home">
+      <span class="logo__icon"><i class="fa-solid fa-cake-candles"></i></span>
+      <span class="logo__text">
+        <span class="logo__name">Bake &amp; Bliss</span>
+        <span class="logo__sub">Cake Studio</span>
+      </span>
+    </a>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a class="{{ 'active' if request.endpoint == 'index' }}" href="{{ url_for('index') }}">Home</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'about' }}" href="{{ url_for('about') }}">About Us</a></li>
+      <li><a class="{{ 'active' if request.endpoint in ('cakes','cake_details') }}" href="{{ url_for('cakes') }}">Our Cakes</a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'offers' }}" href="{{ url_for('offers') }}">Offers<span class="nav__new">New</span></a></li>
+      <li><a class="{{ 'active' if request.endpoint == 'contact' }}" href="{{ url_for('contact') }}">Contact</a></li>
+      {% if session.get('is_admin') %}<li><a class="{{ 'active' if request.endpoint == 'admin_analytics' }}" href="{{ url_for('admin_analytics') }}">Analytics</a></li>{% endif %}
+      {# Mobile-only extras (hidden on desktop) #}
+      <li class="nav__mobile-only"><a href="{{ url_for('login') }}">Login</a></li>
+      <li class="nav__mobile-only"><a href="{{ url_for('register') }}">Register</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search cakes"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <a class="icon-btn nav__account" href="{{ url_for('login') }}" aria-label="Login or register" title="Login / Register"><i class="fa-regular fa-user"></i></a>
+      <a class="icon-btn cart-link" href="{{ url_for('cart') }}" aria-label="Shopping cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count" data-cart-count>0</span>
+      </a>
+      <a class="btn btn--light nav__cta" href="{{ url_for('cakes') }}">Order Now</a>
+      <button class="nav__burger" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Search overlay (filled by main.js using window.BB.products) -->
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-box">
+    <div class="search-box__field">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" id="searchInput" placeholder="Search cakes, e.g. Red Velvet" autocomplete="off" aria-label="Search cakes">
+      <button class="icon-btn icon-btn--dark" id="searchClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <ul class="search-results" id="searchResults"></ul>
+  </div>
+</div>

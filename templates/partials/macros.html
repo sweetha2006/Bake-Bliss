@@ -1,0 +1,31 @@
+{# Reusable Jinja macros: star rating + product card. Import with:
+   {% from 'partials/macros.html' import product_card, stars %} #}
+
+{% macro stars(rating) -%}
+  <span class="stars" aria-label="{{ rating }} out of 5 stars">
+    {%- for i in range(1, 6) -%}
+      {%- if rating >= i -%}<i class="fa-solid fa-star"></i>
+      {%- elif rating >= i - 0.5 -%}<i class="fa-solid fa-star-half-stroke"></i>
+      {%- else -%}<i class="fa-regular fa-star"></i>{%- endif -%}
+    {%- endfor -%}
+  </span>
+{%- endmacro %}
+
+{% macro product_card(p) -%}
+<article class="card product-card" data-cat="{{ p.category }}" data-name="{{ p.name|lower }}">
+  <a class="product-card__img" href="{{ url_for('cake_details', slug=p.slug) }}">
+    <img src="{{ url_for('static', filename='images/cakes/' ~ p.image) }}" alt="{{ p.name }}" loading="lazy" width="400" height="400">
+    <span class="product-card__tag">{{ p.tag }}</span>
+  </a>
+  <div class="product-card__body">
+    <h3 class="product-card__title"><a href="{{ url_for('cake_details', slug=p.slug) }}">{{ p.name }}</a></h3>
+    <div class="product-card__rating">{{ stars(p.rating) }} <small>{{ p.rating }} ({{ p.reviews }})</small></div>
+    <p class="product-card__desc">{{ p.short }}</p>
+    <div class="product-card__price">&#8377;{{ p.price }} <small>/ 500 g</small></div>
+    <div class="product-card__actions">
+      <button class="btn btn--primary btn--sm" data-add-to-cart="{{ p.id }}"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+      <a class="btn btn--outline btn--sm" href="{{ url_for('cake_details', slug=p.slug) }}">View Details</a>
+    </div>
+  </div>
+</article>
+{%- endmacro %}

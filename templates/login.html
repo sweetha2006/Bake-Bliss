@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Login | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="section auth">
+  <div class="container auth__wrap">
+    <form class="form-card auth__card" id="loginForm" data-api-form="login" novalidate>
+      <div class="auth__head"><span class="logo__icon"><i class="fa-solid fa-cake-candles"></i></span><h1>Welcome Back</h1><p>Login to track your orders.</p></div>
+      <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" required autocomplete="email"><small class="error"></small></div>
+      <div class="field"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" required minlength="6" autocomplete="current-password"><small class="error"></small></div>
+      <button class="btn btn--primary btn--block" type="submit">Login</button>
+      <p class="form-status" role="status"></p>
+      <p class="auth__alt">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

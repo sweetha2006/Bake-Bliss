@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="strawberry cake">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3c1c8"/><stop offset="1" stop-color="#fbe3e6"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<circle cx="70" cy="60" r="90" fill="#fff" opacity=".07"/><circle cx="350" cy="340" r="110" fill="#fff" opacity=".07"/>
+<ellipse cx="200" cy="318" rx="165" ry="22" fill="#000" opacity=".25"/>
+<ellipse cx="200" cy="306" rx="170" ry="24" fill="#f4e9dd"/><ellipse cx="200" cy="300" rx="170" ry="22" fill="#fff8f0"/>
+<path d="M85 190 v100 a115 22 0 0 0 230 0 v-100z" fill="#f8cdd3"/>
+<path d="M85 248 h230 v14 h-230z" fill="#fff7f4"/>
+<path d="M85 190 v100 a115 22 0 0 0 230 0 v-100z" fill="url(#sh)"/>
+<ellipse cx="200" cy="190" rx="115" ry="26" fill="#fff7f4"/>
+<path d="M85 190 a115 26 0 0 1 230 0 v10 q-10 22 -20 0 q-12 28 -24 0 q-14 30 -26 0 q-10 20 -22 0 q-14 26 -28 0 q-12 22 -24 0 q-12 18 -22 0 q-10 14 -64 0z" fill="#fff7f4"/>
+<path d="M130 180 c-18 -4 -20 -30 0 -36 c20 6 18 32 0 36z" fill="#e0304c"/><path d="M122 146 l8 -8 l8 8z" fill="#3a8a3f"/><path d="M175 180 c-18 -4 -20 -30 0 -36 c20 6 18 32 0 36z" fill="#e0304c"/><path d="M167 146 l8 -8 l8 8z" fill="#3a8a3f"/><path d="M225 180 c-18 -4 -20 -30 0 -36 c20 6 18 32 0 36z" fill="#e0304c"/><path d="M217 146 l8 -8 l8 8z" fill="#3a8a3f"/><path d="M270 180 c-18 -4 -20 -30 0 -36 c20 6 18 32 0 36z" fill="#e0304c"/><path d="M262 146 l8 -8 l8 8z" fill="#3a8a3f"/>
+<text x="200" y="378" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#fff" opacity=".85">Bake &amp; Bliss</text>
+</svg>

@@ -1,0 +1,27 @@
+{# Shared by index.html and contact.html. Submits JSON to /api/contact via main.js (data-api-form). #}
+<form class="form-card" id="contactForm" data-api-form="contact" novalidate>
+  <div class="field">
+    <label for="cf-name">Your Name</label>
+    <input id="cf-name" name="name" type="text" required minlength="2" placeholder="Jane Doe" autocomplete="name">
+    <small class="error"></small>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+      <small class="error"></small>
+    </div>
+    <div class="field">
+      <label for="cf-phone">Phone</label>
+      <input id="cf-phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile" autocomplete="tel">
+      <small class="error"></small>
+    </div>
+  </div>
+  <div class="field">
+    <label for="cf-msg">Message</label>
+    <textarea id="cf-msg" name="message" rows="4" required minlength="10" placeholder="Tell us about your celebration..."></textarea>
+    <small class="error"></small>
+  </div>
+  <button class="btn btn--primary btn--block" type="submit"><i class="fa-regular fa-paper-plane"></i> Send Message</button>
+  <p class="form-status" role="status"></p>
+</form>

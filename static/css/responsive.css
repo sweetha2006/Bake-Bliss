@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Bake & Bliss - responsive.css  (overrides only; loads after style.css)
+   Laptop <=1200  |  Tablet <=992  |  Large phone <=768  |  Phone <=480
+   ========================================================================== */
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .grid--products, .grid--4 { grid-template-columns: repeat(3, 1fr); }
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .nav__links a { padding: .55rem .8rem; font-size: .9rem; }
+  .logo__name { font-size: 1.5rem; }
+}
+
+/* Tablet: switch to hamburger menu */
+@media (max-width: 992px) {
+  .nav__burger { display: flex; }
+  .nav__cta { display: none; }
+  .nav__account { display: none; }
+  .nav__links { position: fixed; top: 0; right: 0; width: min(320px, 82vw); height: 100vh; flex-direction: column; gap: .3rem; padding: 6rem 1.5rem 2rem; background: var(--burgundy-deep); transform: translateX(100%); transition: transform .35s var(--ease); z-index: 99; box-shadow: -20px 0 40px rgba(0, 0, 0, .3); }
+  .nav__links.open { transform: none; }
+  .nav__links a { font-size: 1.05rem; padding: .8rem 1rem; }
+  .nav__mobile-only { display: block; }
+  .nav__burger { position: relative; z-index: 101; }
+  .topbar__left li:nth-child(n+3) { display: none; }
+
+  .hero { padding-bottom: 6rem; }
+  .hero__grid { grid-template-columns: 1fr; text-align: center; min-height: 0; }
+  .hero__text { margin-inline: auto; }
+  .hero__buttons, .hero__perks { justify-content: center; }
+  .hero .eyebrow { justify-content: center; }
+  .hero .eyebrow::after { display: block; }
+  /* Tablet/phone: photo becomes a full-width banner above the text */
+  .hero { padding-top: 0; }
+  .hero__media { position: relative; order: -1; width: 100%; height: 300px; }
+  .hero__media img { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+  .hero__grid { display: flex; flex-direction: column; }
+  .hero__content { padding-top: 1rem; max-width: none; }
+
+  .split, .detail, .contact-grid { grid-template-columns: 1fr; }
+  .split__media { max-width: 480px; margin-inline: auto; }
+  .grid--3 { grid-template-columns: repeat(2, 1fr); }
+  .grid--products, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .cart-layout, .checkout-layout { grid-template-columns: 1fr; }
+  .summary { position: static; }
+}
+
+/* Large phone */
+@media (max-width: 768px) {
+  :root { --header-h: 70px; }
+  .topbar__right li:first-child { display: none; }
+  .topbar__left { display: none; }
+  .topbar__inner { justify-content: center; }
+  .logo__icon { width: 40px; height: 40px; }
+  .logo__sub::before, .logo__sub::after { width: 10px; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+  .cat-tile { padding: 1.3rem .6rem; border-radius: 20px; font-size: .95rem; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .cart-item { grid-template-columns: 84px 1fr auto; gap: .8rem 1rem; }
+  .cart-item img { width: 84px; height: 84px; }
+  .cart-item .qty { grid-column: 2; justify-self: start; }
+  .cart-item__total { grid-column: 3; grid-row: 2; }
+  .cart-item__remove { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; }
+  .hero__perks li { padding: .4rem .9rem; }
+  .hero__perks li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: none; }
+  .chip { white-space: nowrap; }
+}
+
+/* Phone */
+@media (max-width: 480px) {
+  .container { width: calc(100% - 2rem); }
+  .grid--products, .grid--4, .grid--3 { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; padding-top: 3rem; }
+  .hero__buttons { flex-direction: column; }
+  .hero__buttons .btn { width: 100%; }
+  .hero__perks { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; text-align: left; }
+  .hero__perks li, .hero__perks li:nth-child(3) { border-left: 0; padding: 0; }
+  .logo__name { font-size: 1.3rem; }
+  .logo__sub { font-size: .6rem; letter-spacing: .15em; }
+  .pay-options { grid-template-columns: 1fr; }
+  .detail__buy .btn { flex: 1; }
+  .tracker li { font-size: .7rem; }
+  .tracker li i { width: 44px; height: 44px; }
+  .tracker li:not(:last-child)::after { top: 22px; }
+  .badge-circle { right: 8px; width: 92px; height: 92px; }
+  .toast-root { left: 1rem; right: 1rem; }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="oreo chocolate cake">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2024"/><stop offset="1" stop-color="#554249"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<circle cx="70" cy="60" r="90" fill="#fff" opacity=".07"/><circle cx="350" cy="340" r="110" fill="#fff" opacity=".07"/>
+<ellipse cx="200" cy="318" rx="165" ry="22" fill="#000" opacity=".25"/>
+<ellipse cx="200" cy="306" rx="170" ry="24" fill="#f4e9dd"/><ellipse cx="200" cy="300" rx="170" ry="22" fill="#fff8f0"/>
+<path d="M85 190 v100 a115 22 0 0 0 230 0 v-100z" fill="#2d1a16"/>
+<path d="M85 248 h230 v14 h-230z" fill="#efe6df"/>
+<path d="M85 190 v100 a115 22 0 0 0 230 0 v-100z" fill="url(#sh)"/>
+<ellipse cx="200" cy="190" rx="115" ry="26" fill="#efe6df"/>
+<path d="M85 190 a115 26 0 0 1 230 0 v10 q-10 22 -20 0 q-12 28 -24 0 q-14 30 -26 0 q-10 20 -22 0 q-14 26 -28 0 q-12 22 -24 0 q-12 18 -22 0 q-10 14 -64 0z" fill="#efe6df"/>
+<circle cx="135" cy="172" r="20" fill="#1a1112"/><circle cx="135" cy="172" r="12" fill="#efe6df" opacity=".9"/><circle cx="135" cy="172" r="20" fill="none" stroke="#000" stroke-width="2"/><circle cx="200" cy="172" r="20" fill="#1a1112"/><circle cx="200" cy="172" r="12" fill="#efe6df" opacity=".9"/><circle cx="200" cy="172" r="20" fill="none" stroke="#000" stroke-width="2"/><circle cx="265" cy="172" r="20" fill="#1a1112"/><circle cx="265" cy="172" r="12" fill="#efe6df" opacity=".9"/><circle cx="265" cy="172" r="20" fill="none" stroke="#000" stroke-width="2"/>
+<text x="200" y="378" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#fff" opacity=".85">Bake &amp; Bliss</text>
+</svg>

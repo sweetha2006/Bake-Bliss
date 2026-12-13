@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Page not found | Bake &amp; Bliss{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container empty-state">
+    <i class="fa-solid fa-cookie-bite"></i>
+    <h1>Oops, that slice is missing</h1>
+    <p>The page you are looking for doesn't exist.</p>
+    <a class="btn btn--primary" href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

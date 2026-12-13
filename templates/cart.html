@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="page-banner page-banner--slim">
+  <div class="container"><h1>Shopping Cart</h1></div>
+</section>
+
+<section class="section">
+  <div class="container cart-layout">
+    <!-- Line items are rendered by cart.js into #cartItems -->
+    <div class="cart-list" id="cartItems" aria-live="polite"></div>
+
+    <aside class="summary" id="cartSummary">
+      <h2>Order Summary</h2>
+      <dl>
+        <div><dt>Subtotal</dt><dd data-cart-subtotal>&#8377;0</dd></div>
+        <div><dt>Delivery</dt><dd data-cart-delivery>&#8377;0</dd></div>
+        <div class="summary__total"><dt>Grand Total</dt><dd data-cart-total>&#8377;0</dd></div>
+      </dl>
+      <p class="summary__note" data-cart-note></p>
+      <a class="btn btn--primary btn--block" href="{{ url_for('checkout') }}" id="checkoutBtn">Proceed to Checkout</a>
+      <a class="btn btn--outline btn--block" href="{{ url_for('cakes') }}">Continue Shopping</a>
+      <button class="link-btn" id="clearCart" type="button"><i class="fa-regular fa-trash-can"></i> Clear cart</button>
+    </aside>
+  </div>
+
+  <div class="container empty-state" id="cartEmpty" hidden>
+    <i class="fa-solid fa-cart-shopping"></i>
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't picked a cake yet. Let's fix that!</p>
+    <a class="btn btn--primary" href="{{ url_for('cakes') }}">Browse Cakes</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>BBCart.renderCartPage();</script>
+{% endblock %}

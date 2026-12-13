@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% from 'partials/macros.html' import product_card, stars %}
+{% block title %}{{ product.name }} | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="page-banner page-banner--slim">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('index') }}">Home</a> / <a href="{{ url_for('cakes') }}">Our Cakes</a> / <span>{{ product.name }}</span>
+    </nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail" data-product-id="{{ product.id }}" data-base-price="{{ product.price }}">
+    <div class="detail__media">
+      <img id="detailImage" src="{{ url_for('static', filename='images/cakes/' ~ product.image) }}" alt="{{ product.name }}" width="600" height="600">
+      {% if product.gallery|length > 1 %}
+      <div class="detail__thumbs" role="group" aria-label="More photos of {{ product.name }}">
+        {% for image in product.gallery %}
+        <button type="button" class="detail__thumb{% if loop.first %} is-active{% endif %}" data-image="{{ url_for('static', filename='images/cakes/' ~ image) }}" aria-label="Show photo {{ loop.index }} of {{ product.name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+          <img src="{{ url_for('static', filename='images/cakes/' ~ image) }}" alt="" loading="lazy" width="80" height="80">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="detail__info">
+      <span class="tag">{{ product.tag }}</span>
+      <h1>{{ product.name }}</h1>
+      <div class="product-card__rating">{{ stars(product.rating) }} <small>{{ product.rating }} &middot; {{ product.reviews }} reviews</small></div>
+      <p class="detail__price">&#8377;<span id="detailPrice">{{ product.price }}</span></p>
+      <p>{{ product.description }}</p>
+
+      <div class="field">
+        <label for="weightSelect">Choose Weight</label>
+        <select id="weightSelect">
+          {% for w in product.weights %}
+          <option value="{{ w }}" data-multiplier="{{ [1, 2, 4][loop.index0] }}">{{ w }}{% if loop.index0 > 0 %} (&#8377;{{ product.price * [1, 2, 4][loop.index0] }}){% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="messageOnCake">Message on Cake <small>(optional)</small></label>
+        <input id="messageOnCake" type="text" maxlength="30" placeholder="e.g. Happy Birthday Riya!">
+      </div>
+      <div class="detail__buy">
+        <div class="qty" id="detailQty">
+          <button type="button" aria-label="Decrease quantity" data-qty="-1">&minus;</button>
+          <input type="number" id="detailQtyInput" value="1" min="1" max="10" aria-label="Quantity">
+          <button type="button" aria-label="Increase quantity" data-qty="1">+</button>
+        </div>
+        <button class="btn btn--primary btn--lg" id="detailAdd"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+        <a class="btn btn--outline btn--lg" href="{{ url_for('checkout') }}" id="buyNow">Buy Now</a>
+      </div>
+      <ul class="detail__meta">
+        <li><i class="fa-solid fa-leaf"></i> Baked fresh daily</li>
+        <li><i class="fa-solid fa-truck-fast"></i> Same-day delivery available</li>
+        <li><i class="fa-solid fa-egg"></i> Eggless option on request</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--beige">
+  <div class="container">
+    <div class="section-head"><h2>You May Also Like</h2><div class="divider"><i class="fa-solid fa-heart"></i></div></div>
+    <div class="grid grid--products grid--4">
+      {% for p in related %}{{ product_card(p) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  /* Detail-page behaviour: weight price update + add to cart with options */
+  (function () {
+    const root = document.querySelector('.detail');
+    const sel = document.getElementById('weightSelect');
+    const priceEl = document.getElementById('detailPrice');
+    const qtyInput = document.getElementById('detailQtyInput');
+    const base = +root.dataset.basePrice, id = +root.dataset.productId;
+    const detailImage = document.getElementById('detailImage');
+    document.querySelectorAll('.detail__thumb').forEach(button => button.addEventListener('click', () => {
+      detailImage.src = button.dataset.image;
+      document.querySelectorAll('.detail__thumb').forEach(thumb => {
+        const active = thumb === button;
+        thumb.classList.toggle('is-active', active);
+        thumb.setAttribute('aria-pressed', active);
+      });
+    }));
+    const mult = () => +sel.selectedOptions[0].dataset.multiplier;
+    sel.addEventListener('change', () => priceEl.textContent = base * mult());
+    document.getElementById('detailQty').addEventListener('click', e => {
+      const b = e.target.closest('[data-qty]'); if (!b) return;
+      qtyInput.value = Math.min(10, Math.max(1, (+qtyInput.value || 1) + (+b.dataset.qty)));
+    });
+    function add() {
+      BBCart.add(id, Math.max(1, +qtyInput.value || 1), {
+        weight: sel.value, multiplier: mult(),
+        message: document.getElementById('messageOnCake').value.trim()
+      });
+    }
+    document.getElementById('detailAdd').addEventListener('click', add);
+    document.getElementById('buyNow').addEventListener('click', add); // add then follow link to checkout
+  })();
+</script>
+{% endblock %}

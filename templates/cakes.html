@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from 'partials/macros.html' import product_card %}
+{% block title %}Our Cakes | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">The Gallery</p>
+    <h1>Our Cakes</h1>
+    <p>Browse every handcrafted creation, baked fresh to order.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="toolbar">
+      <div class="chips" id="categoryChips" role="tablist" aria-label="Filter by category">
+        <button class="chip {{ 'active' if active == 'all' }}" data-filter="all">All</button>
+        {% for c in categories %}
+        <button class="chip {{ 'active' if active == c.key }}" data-filter="{{ c.key }}">{{ c.label }}</button>
+        {% endfor %}
+      </div>
+      <select id="sortSelect" aria-label="Sort cakes">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+
+    <div class="grid grid--products" id="productGrid">
+      {% for p in products %}{{ product_card(p) }}{% endfor %}
+    </div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <h3>Made-to-order specialty</h3>
+      <p>We craft this category on request. Tell us your idea and we will design it for you.</p>
+      <a class="btn btn--primary" href="{{ url_for('contact') }}">Request a Custom Cake</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

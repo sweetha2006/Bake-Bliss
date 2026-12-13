@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Register | Bake &amp; Bliss{% endblock %}
+
+{% block content %}
+<section class="section auth">
+  <div class="container auth__wrap">
+    <form class="form-card auth__card" id="registerForm" data-api-form="register" novalidate>
+      <div class="auth__head"><span class="logo__icon"><i class="fa-solid fa-cake-candles"></i></span><h1>Create Account</h1><p>Join Bake &amp; Bliss for faster checkout.</p></div>
+      <div class="field"><label for="rg-name">Full Name</label><input id="rg-name" name="name" type="text" required minlength="2" autocomplete="name"><small class="error"></small></div>
+      <div class="field-row">
+        <div class="field"><label for="rg-email">Email</label><input id="rg-email" name="email" type="email" required autocomplete="email"><small class="error"></small></div>
+        <div class="field"><label for="rg-phone">Phone</label><input id="rg-phone" name="phone" type="tel" inputmode="numeric" maxlength="10" required autocomplete="tel"><small class="error"></small></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="rg-pass">Password</label><input id="rg-pass" name="password" type="password" required minlength="6" autocomplete="new-password"><small class="error"></small></div>
+        <div class="field"><label for="rg-pass2">Confirm Password</label><input id="rg-pass2" name="confirm" type="password" required data-match="rg-pass" autocomplete="new-password"><small class="error"></small></div>
+      </div>
+      <button class="btn btn--primary btn--block" type="submit">Register</button>
+      <p class="form-status" role="status"></p>
+      <p class="auth__alt">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}
